@@ -29,7 +29,8 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 # Local imports
 # ---------------------------------------------------------
 
-from database import engine, get_db
+from database import engine
+from .connection import get_db
 import models
 import schemas
 
