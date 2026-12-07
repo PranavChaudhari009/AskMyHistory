@@ -7,7 +7,9 @@ APP_DIR = Path(os.environ["APPDATA"])/"BrowserTracker"
 DATA_DIR = APP_DIR/"data"
 
 DATA_DIR.mkdir(parents=True,exist_ok=True)
-DB_PATH = DATA_DIR/"browsertracker.db"
+DB_PATH = Path(
+    os.getenv("BROWSERTRACKER_DB_PATH", str(DATA_DIR / "browsertracker.db"))
+)
 
 DATABASE_URL = URL.create(drivername="sqlite",database=str(DB_PATH))
 

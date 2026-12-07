@@ -38,3 +38,18 @@ dist/
 
 # ChromaDB
 .chroma_db/
+
+# SQLite database files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Chrome history copies
+[Hh]istory_copy
+[Hh]istory_copy-*
+
+# ChromaDB storage
+chroma_data/
+chroma_db/
+.chroma_db/
