@@ -1,0 +1,55 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# Vite
+dist/
+
+# ChromaDB
+.chroma_db/
+
+# SQLite database files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Chrome history copies
+[Hh]istory_copy
+[Hh]istory_copy-*
+
+# ChromaDB storage
+chroma_data/
+chroma_db/
+.chroma_db/
