@@ -50,6 +50,7 @@ def run_migrations_online():
             target_metadata=target_metadata,
             render_as_batch=True,
             compare_type=True,
+            compare_server_default=True,
         )
 
         with context.begin_transaction():

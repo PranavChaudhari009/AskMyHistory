@@ -1,3 +1,4 @@
+
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 from sqlalchemy.orm import Session
@@ -14,6 +15,7 @@ class PageService:
         self.page_repository = page_repository
         self.category_service = CategoryService(db)
 
+
     def extract_domain(self, url: str) -> str:
 
         domain = urlparse(url).hostname
@@ -23,10 +25,11 @@ class PageService:
 
         return domain
 
+
     def create_or_update_page(
         self,
         url: str,
-        title: str,
+        title: str | None = None,
         visited_at: datetime | None = None
     ):
 
@@ -45,19 +48,26 @@ class PageService:
             url
         )
 
-        # CASE 1: Page already exists
-        if existing_page:
+        # CASE 1: Existing page
+
+        if existing_page is not None:
 
             update_data = {
                 "title": title or existing_page.title,
+
                 "last_seen_at": max(
                     existing_page.last_seen_at,
                     visited_at
                 ),
+
                 "first_seen_at": min(
                     existing_page.first_seen_at,
                     visited_at
-                )
+                ),
+
+                "updated_at": datetime.now(
+                    timezone.utc
+                ).replace(tzinfo=None)
             }
 
             if existing_page.categories_id is None:
@@ -66,17 +76,18 @@ class PageService:
                     domain
                 )
 
-                update_data["categories_id"] = category.id
-
-            for field, value in update_data.items():
-                setattr(existing_page, field, value)
+                update_data["categories_id"] = (
+                    category.id if category else None
+                )
 
             return self.page_repository.update(
                 self.db,
-                existing_page
+                existing_page,
+                **update_data
             )
 
-        # CASE 2: Page does not exist
+        # CASE 2: New page
+
         category = self.category_service.get_category_for_domain(
             domain
         )
@@ -85,7 +96,7 @@ class PageService:
             url=url,
             title=title,
             domain=domain,
-            categories_id=category.id,
+            categories_id=category.id if category else None,
             first_seen_at=visited_at,
             last_seen_at=visited_at
         )
